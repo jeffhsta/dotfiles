@@ -7,6 +7,7 @@ local parsers = {
   "javascript",
   "typescript",
   "tsx",
+  "dart",
   "html",
   "css",
   "json",
@@ -33,6 +34,22 @@ return {
     config = function()
       require("nvim-treesitter").install(parsers):wait(300000)
 
+      -- Compat shims for telescope's previewer, which still calls the legacy
+      -- `nvim-treesitter.parsers` / `.configs` APIs that the `main` branch removed.
+      -- We expose `ft_to_lang`, and stub `configs.is_enabled` to false so the
+      -- previewer falls back to regex syntax (still highlighted, no crash).
+      local ok_parsers, parsers_mod = pcall(require, "nvim-treesitter.parsers")
+      if ok_parsers and type(parsers_mod) == "table" and not parsers_mod.ft_to_lang then
+        parsers_mod.ft_to_lang = function(ft)
+          return vim.treesitter.language.get_lang(ft) or ft
+        end
+      end
+      package.loaded["nvim-treesitter.configs"] = package.loaded["nvim-treesitter.configs"]
+        or {
+          is_enabled = function() return false end,
+          get_module = function() return {} end,
+        }
+
       local ft_to_parser = {
         eex = "eex",
         heex = "heex",
@@ -43,6 +60,7 @@ return {
         typescript = "typescript",
         typescriptreact = "tsx",
         javascriptreact = "javascript",
+        dart = "dart",
         html = "html",
         css = "css",
         json = "json",
