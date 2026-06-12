@@ -7,6 +7,7 @@ return {
       "neovim/nvim-lspconfig",
     },
     opts = {
+      flutter_lookup_cmd = "asdf where flutter",
       lsp = {
         color = { enabled = true, background = false, virtual_text = true },
       },

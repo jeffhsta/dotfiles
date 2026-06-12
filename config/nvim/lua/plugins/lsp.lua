@@ -1,10 +1,7 @@
-local servers = {
-  elixirls = {
-    cmd = { "elixir-ls" },
-  },
-  pyright = {},
-  ruby_lsp = {},
-  ts_ls = {},
+local servers = { "elixirls", "pyright", "ruby_lsp", "ts_ls" }
+
+local overrides = {
+  elixirls = { cmd = { "elixir-ls" } },
 }
 
 return {
@@ -18,7 +15,7 @@ return {
     "williamboman/mason-lspconfig.nvim",
     dependencies = { "williamboman/mason.nvim" },
     opts = {
-      ensure_installed = { "elixirls", "pyright", "ruby_lsp", "ts_ls" },
+      ensure_installed = servers,
       automatic_installation = true,
     },
   },
@@ -27,11 +24,11 @@ return {
     event = { "BufReadPre", "BufNewFile" },
     dependencies = { "williamboman/mason-lspconfig.nvim" },
     config = function()
-      local lspconfig = require("lspconfig")
-
-      for name, opts in pairs(servers) do
-        lspconfig[name].setup(opts)
+      for name, opts in pairs(overrides) do
+        vim.lsp.config(name, opts)
       end
+
+      vim.lsp.enable(servers)
 
       vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("LspKeymaps", { clear = true }),
