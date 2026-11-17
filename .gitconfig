@@ -25,7 +25,7 @@
 [user]
   name = Jefferson Stachelski
   email = jefferson.stachelski@gmail.com
-  signingkey = C39C19AC
+  signingkey = 792455FA
 
 [commit]
 	gpgsign = true

@@ -17,7 +17,7 @@ export LC_ALL=en_US.UTF-8
 # ASDF setup
 export ASDF_DATA_DIR="$HOME/.asdf"
 export PATH="$ASDF_DATA_DIR/shims:$PATH"
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$HOME/.local/bin:$PATH"
 
 eval "$(brew shellenv)"
 source $ZSH/oh-my-zsh.sh
@@ -45,6 +45,8 @@ alias ddown="docker compose down"
 alias dkill="docker kill \`docker ps -q\`"
 alias clear-branches="g branch -D \`git branch | grep -v master | grep -v main \`; git fetch -p"
 alias prun="poetry run"
+alias ldocker="lazydocker"
+alias lgit="lazygit"
 
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /opt/homebrew/bin/terraform terraform
